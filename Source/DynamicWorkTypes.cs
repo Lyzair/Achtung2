@@ -57,6 +57,20 @@ public class DynamicWorkTypes
 
 		DefDatabase<T>.ClearCachedData();
 		DefDatabase<T>.ResolveAllReferences(false, true);
+		DefDatabase<T>.InitializeShortHashDictionary();
+	}
+
+	static void GiveShortHash(Def def, Type defType)
+	{
+		if (def.shortHash != 0)
+			return;
+
+		if (ShortHashGiver.takenHashesPerDeftype.TryGetValue(defType, out var takenHashes) == false)
+		{
+			takenHashes = [];
+			ShortHashGiver.takenHashesPerDeftype[defType] = takenHashes;
+		}
+		ShortHashGiver.GiveShortHash(def, defType, takenHashes);
 	}
 
 	static void UpdatePawns(int index, int copyFrom)
@@ -142,6 +156,7 @@ public class DynamicWorkTypes
 	public static WorkTypeDef AddWorkTypeDef(WorkTypeDef def, WorkTypeDef copyFrom, WorkGiverDef workgiver)
 	{
 		DefDatabase<WorkTypeDef>.Add(def);
+		GiveShortHash(def, typeof(WorkTypeDef));
 		disabledWorkTypePairs[copyFrom] = def;
 		MirrorMechWorkType(def, copyFrom);
 
@@ -164,6 +179,7 @@ public class DynamicWorkTypes
 		columnDef.modContentPack = def.modContentPack;
 		columnDef.PostLoad();
 		DefDatabase<PawnColumnDef>.Add(columnDef);
+		GiveShortHash(columnDef, typeof(PawnColumnDef));
 
 		var workTable = PawnTableDefOf.Work;
 		var prio = columnDef.workType.naturalPriority;
