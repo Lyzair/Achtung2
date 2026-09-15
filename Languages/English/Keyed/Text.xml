@@ -56,6 +56,8 @@
 
 	<ShowForceEndLetterTitle>Notify when forced work ends</ShowForceEndLetterTitle>
 	<ShowForceEndLetterExplained>Show a letter when a colonist has no forced work left.</ShowForceEndLetterExplained>
+	<ShowModFeaturesTitle>Show new feature announcements</ShowModFeaturesTitle>
+	<ShowModFeaturesExplained>Show the "new features" dialog when this mod introduces something new. Turn this off to never open it automatically; the tutorial button above still opens it on demand.</ShowModFeaturesExplained>
 	<KeepDraftedAndUndraftedCommandsSeparateTitle>Separate drafted and undrafted commands</KeepDraftedAndUndraftedCommandsSeparateTitle>
 	<KeepDraftedAndUndraftedCommandsSeparateExplained>Keep right-click commands for drafted and undrafted colonists separate, as in unmodded RimWorld.</KeepDraftedAndUndraftedCommandsSeparateExplained>
 

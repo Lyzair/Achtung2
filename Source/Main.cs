@@ -35,7 +35,8 @@ public static class AchtungLoader
 			.Any(method => Harmony.GetPatchInfo(method)?.Transpilers.Any(transpiler => transpiler.owner == sameSpotId) ?? false);
 
 		CrossPromotion.Install(76561197973010050);
-		ModFeatures.Install<Achtung>();
+		if (Achtung.Settings?.showModFeatures ?? true)
+			ModFeatures.Install<Achtung>();
 	}
 }
 

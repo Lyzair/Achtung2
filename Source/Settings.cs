@@ -101,6 +101,7 @@ public class AchtungSettings : ModSettings
 	public int maxForcedItems = 64;
 	public int menuDelay = 250;
 	public bool forcedEndedLetter = true;
+	public bool showModFeatures = true;
 	public bool replaceCleanRoom = true;
 	public bool replaceFightFire = true;
 	int lastEnabledMaxForcedItems = 64;
@@ -148,6 +149,7 @@ public class AchtungSettings : ModSettings
 		Scribe_Values.Look(ref lastEnabledMaxForcedItems, "lastEnabledMaxForcedItems", 64, true);
 		Scribe_Values.Look(ref menuDelay, "menuDelay", 250, true);
 		Scribe_Values.Look(ref forcedEndedLetter, "forcedEndedLetter", true, true);
+		Scribe_Values.Look(ref showModFeatures, "showModFeatures", true, true);
 		Scribe_Values.Look(ref replaceCleanRoom, "replaceCleanRoom", true, true);
 		Scribe_Values.Look(ref replaceFightFire, "replaceFightFire", true, true);
 
@@ -327,6 +329,8 @@ public class AchtungSettings : ModSettings
 		DrawValueSetting(list, "WorkMarkers", false, ref Achtung.Settings.workMarkers);
 		DrawSettingGap(list);
 		DrawCheckboxSetting(list, "ShowForceEndLetter", ref Achtung.Settings.forcedEndedLetter, null);
+		DrawSettingGap(list);
+		DrawCheckboxSetting(list, "ShowModFeatures", ref Achtung.Settings.showModFeatures, null);
 	}
 
 	static string ForcedItemsString(int n)
